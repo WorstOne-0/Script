@@ -1,0 +1,15 @@
+#!name= 百度贴吧签到
+#!desc= 从 NobyDa 签到合集独立拆出。获取Cookie：打开百度贴吧App（AppStore中国区，非内部版），点击"我的"，通知成功获取cookie后即可签到。每天 00:08 自动签到。
+#!author= NobyDa / sazs34
+#!homepage= https://github.com/NobyDa/Script/tree/master
+#!icon= https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png
+
+
+[Script]
+cron "8 0 * * *" script-path=https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png, timeout=300, enabled=true, tag=百度贴吧 [签到]
+
+http-request ^https?:\/\/(c\.tieba|tiebac)\.baidu\.com\/c\/s\/login script-path=https://raw.githubusercontent.com/NobyDa/Script/master/BDTieBa-DailyBonus/TieBa.js, img-url=https://raw.githubusercontent.com/NobyDa/mini/master/Color/tieba.png, enabled=true, tag=百度贴吧 [Cookie]
+
+
+[MITM]
+hostname = c.tieba.baidu.com, tiebac.baidu.com
